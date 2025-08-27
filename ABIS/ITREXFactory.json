@@ -1,0 +1,271 @@
+[
+  {
+    "type": "function",
+    "name": "deployTREXSuite",
+    "inputs": [
+      {
+        "name": "_salt",
+        "type": "string",
+        "internalType": "string"
+      },
+      {
+        "name": "_tokenDetails",
+        "type": "tuple",
+        "internalType": "struct ITREXFactory.TokenDetails",
+        "components": [
+          {
+            "name": "owner",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "internalType": "string"
+          },
+          {
+            "name": "symbol",
+            "type": "string",
+            "internalType": "string"
+          },
+          {
+            "name": "decimals",
+            "type": "uint8",
+            "internalType": "uint8"
+          },
+          {
+            "name": "irs",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "ONCHAINID",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "irAgents",
+            "type": "address[]",
+            "internalType": "address[]"
+          },
+          {
+            "name": "tokenAgents",
+            "type": "address[]",
+            "internalType": "address[]"
+          },
+          {
+            "name": "complianceModules",
+            "type": "address[]",
+            "internalType": "address[]"
+          },
+          {
+            "name": "complianceSettings",
+            "type": "bytes[]",
+            "internalType": "bytes[]"
+          }
+        ]
+      },
+      {
+        "name": "_claimDetails",
+        "type": "tuple",
+        "internalType": "struct ITREXFactory.ClaimDetails",
+        "components": [
+          {
+            "name": "claimTopics",
+            "type": "uint256[]",
+            "internalType": "uint256[]"
+          },
+          {
+            "name": "issuers",
+            "type": "address[]",
+            "internalType": "address[]"
+          },
+          {
+            "name": "issuerClaims",
+            "type": "uint256[][]",
+            "internalType": "uint256[][]"
+          }
+        ]
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "getIdFactory",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "getImplementationAuthority",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "getToken",
+    "inputs": [
+      {
+        "name": "_salt",
+        "type": "string",
+        "internalType": "string"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "recoverContractOwnership",
+    "inputs": [
+      {
+        "name": "_contract",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "_newOwner",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "setIdFactory",
+    "inputs": [
+      {
+        "name": "_idFactory",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "setImplementationAuthority",
+    "inputs": [
+      {
+        "name": "_implementationAuthority",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "event",
+    "name": "Deployed",
+    "inputs": [
+      {
+        "name": "_addr",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "IdFactorySet",
+    "inputs": [
+      {
+        "name": "_idFactory",
+        "type": "address",
+        "indexed": false,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "ImplementationAuthoritySet",
+    "inputs": [
+      {
+        "name": "_implementationAuthority",
+        "type": "address",
+        "indexed": false,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "TREXSuiteDeployed",
+    "inputs": [
+      {
+        "name": "_token",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "_ir",
+        "type": "address",
+        "indexed": false,
+        "internalType": "address"
+      },
+      {
+        "name": "_irs",
+        "type": "address",
+        "indexed": false,
+        "internalType": "address"
+      },
+      {
+        "name": "_tir",
+        "type": "address",
+        "indexed": false,
+        "internalType": "address"
+      },
+      {
+        "name": "_ctr",
+        "type": "address",
+        "indexed": false,
+        "internalType": "address"
+      },
+      {
+        "name": "_mc",
+        "type": "address",
+        "indexed": false,
+        "internalType": "address"
+      },
+      {
+        "name": "_salt",
+        "type": "string",
+        "indexed": true,
+        "internalType": "string"
+      }
+    ],
+    "anonymous": false
+  }
+]

@@ -1,0 +1,41 @@
+[
+  {
+    "type": "function",
+    "name": "getImplementationAuthority",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "setImplementationAuthority",
+    "inputs": [
+      {
+        "name": "_newImplementationAuthority",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "event",
+    "name": "ImplementationAuthoritySet",
+    "inputs": [
+      {
+        "name": "_implementationAuthority",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  }
+]

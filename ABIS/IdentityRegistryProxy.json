@@ -1,0 +1,94 @@
+[
+  {
+    "type": "constructor",
+    "inputs": [
+      {
+        "name": "implementationAuthority",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "_trustedIssuersRegistry",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "_claimTopicsRegistry",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "_identityStorage",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "fallback",
+    "stateMutability": "payable"
+  },
+  {
+    "type": "function",
+    "name": "getImplementationAuthority",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "setImplementationAuthority",
+    "inputs": [
+      {
+        "name": "_newImplementationAuthority",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "event",
+    "name": "ImplementationAuthoritySet",
+    "inputs": [
+      {
+        "name": "_implementationAuthority",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "Initialized",
+    "inputs": [
+      {
+        "name": "version",
+        "type": "uint64",
+        "indexed": false,
+        "internalType": "uint64"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "error",
+    "name": "InvalidInitialization",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "NotInitializing",
+    "inputs": []
+  }
+]

@@ -1,0 +1,35 @@
+[
+  {
+    "type": "function",
+    "name": "registerSPV",
+    "inputs": [
+      {
+        "name": "idHash",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "internalType": "string"
+      },
+      {
+        "name": "kyc",
+        "type": "bool",
+        "internalType": "bool"
+      },
+      {
+        "name": "country",
+        "type": "string",
+        "internalType": "string"
+      },
+      {
+        "name": "metaCID",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  }
+]
