@@ -1,11 +1,23 @@
+Script ran successfully.
+
 == Logs ==
+=== OWNMALI DEPLOYMENT STARTING ===
 Deployer: 0xFDa522b8c863ed7Abf681d0c86Cc0c5DCb95d4E6
 Admin: 0xFDa522b8c863ed7Abf681d0c86Cc0c5DCb95d4E6
-Deploying Ownmali Protocol to network...
-Deploying mock compliance contracts...
-Deploying implementation contracts...
-Deploying and initializing Registry proxy...
-Deploying and initializing FinancialLedger proxy...
+Asset Owner: 0x6928Fc433dBE09B1b10bEeDf390B0F00f7476465
+Investor: 0x80F390AB073Ef7d09268e84ddA6E431b5A7dC895
+Step 1: Deploying mock compliance contracts...
+Mock contracts deployed successfully
+Step 2: Deploying implementation contracts...
+Implementation contracts deployed successfully
+Step 3: Deploying and initializing core proxies...
+Core proxies deployed and initialized successfully
+Step 4: Deploying and initializing SPV Factory...
+SPV Factory deployed and initialized successfully
+Step 5: Deploying and initializing Asset Factory...
+AssetFactory initialized
+Asset Factory deployed and initialized successfully
+Step 6: Setting up contract relationships...
 Initializing OwnmaliFinancialLedger...
 Admin address: 0xFDa522b8c863ed7Abf681d0c86Cc0c5DCb95d4E6
 Storage slot: 112804559616843603168457624033212448442960995043819141233988983864999265594782
@@ -16,365 +28,251 @@ Initializing UUPSUpgradeable...
 Initializing ReentrancyGuard...
 Setting up roles...
 OwnmaliFinancialLedger initialized successfully
-Deploying and initializing DAO proxy...
-Deploying and initializing SPV proxy...
-Deploying and initializing AssetFactory proxy...
-AssetFactory initialized
-Registering sample SPV...
-Setting SPV address in factory...
-Setting up mock compliance...
+Contract relationships set up successfully
+SPV Address: 0xe0b52489B30Ab7D26D3a0aaE1353D8779F88ca0B
+Step 7: Running verification tests...
+All verification tests passed
+=== DEPLOYMENT COMPLETED SUCCESSFULLY ===
 
 === OWNMALI DEPLOYMENT SUMMARY ===
-Network: XDC Apothem Testnet
+Network: Current Network
 Deployer: 0xFDa522b8c863ed7Abf681d0c86Cc0c5DCb95d4E6
 Admin: 0xFDa522b8c863ed7Abf681d0c86Cc0c5DCb95d4E6
 
 === IMPLEMENTATION CONTRACTS ===
-OwnmaliRegistry (impl): 0x12697394761bD7516fbb13F69e70e047B6894Bf4
-OwnmaliAsset (impl): 0x1247879A5dd516F1e01a4dc56602ED7d8Ef4D4DB
-OwnmaliAssetManager (impl): 0x81A32299585eFc79CF4E67b9d47dEd3D502bE975
-OwnmaliOrderManager (impl): 0x0711d378CE41f7AF47a064f165F104F9C2CDD656
-OwnmaliSPV (impl): 0x8b04E4081db22A9D2162e63cb4ff85fA3cEd1986
-OwnmaliDAO (impl): 0x45c0C12daB4329678EdC88060Bf071B7d9e50780
-OwnmaliFinancialLedger (impl): 0x36c3DaC2ABE6D56e1BEc80992DeB1086d0733D79
-OwnmaliAssetFactory (impl): 0x087c308Be612dC52f5357abe7809Ae798E893aa5
+OwnmaliRegistry (impl): 0x4B666a340218504dd67B223003b1c6f55A4aFaf9
+OwnmaliAsset (impl): 0x8022e483fc5Ab06debccA80280EC4BbD6dCb3239
+OwnmaliAssetManager (impl): 0x1Ed4661C92Ae57215EFE17B406fd6289b63e25Ae
+OwnmaliOrderManager (impl): 0xA1A9624164267451B94D0277D9f5B624714d8F52
+OwnmaliSPV (impl): 0x88f866AA43e89249e7a08f53090d9A898950457f
+OwnmaliDAO (impl): 0x9d00187AdEaCCbE819E73c62de38d175F0F55143
+OwnmaliFinancialLedger (impl): 0x4Adb19F36C71A3598d908FC306bD46621AcD710d
+OwnmaliSPVFactory (impl): 0xcb960554b0b4aCc21c23ddD03D087a4af82e97b4
+OwnmaliAssetFactory (impl): 0x572aF0767931cad2A78D9fb1eeC737C781Cc5BdC
 
 === PROXY CONTRACTS (MAIN ADDRESSES TO USE) ===
-OwnmaliRegistry (proxy): 0xfe19FCb1649f871D49eb9066bB559EA395A82da8
-OwnmaliAssetFactory (proxy): 0xEAFaF64aDbc6a626261B4dC5aAED112cC6844bE5
-OwnmaliDAO (proxy): 0x1bfE79c579c72f43D07F5F43878afdBD09a2726a
-OwnmaliFinancialLedger (proxy): 0x9257cB69c5953C7AB87715e4CAb8641954f26ad8
-OwnmaliSPV (proxy): 0xe42eE8C6ca221b582fd8Fb93476DB1c47E08e244
+OwnmaliRegistry (proxy): 0x2CFEa40B797044D119C3c58e2994EcbB11b605bA
+OwnmaliAssetFactory (proxy): 0x0177d1e6cB5D3B0B1d0727Cac1A74FaDcA8Bee95
+OwnmaliSPVFactory (proxy): 0x5B3eeAb8A7FB63A7DddbcA416dA827D85f09842B
 
 === MOCK COMPLIANCE CONTRACTS (TESTNET ONLY) ===
-MockIdentityRegistry: 0x33674BbcE494FEF432D856661a00439E97Fab9dF
-MockModularCompliance: 0x35A104185abb51544E2fC53b50c9eCcAfc54Df81
-MockClaimIssuerRegistry: 0x7719405d9483cE1f0b35A3bE91112ac7e52b5f51
-MockClaimRegistry: 0x455204d34A9D769F7B4017F9cBFf61030239eBba
+MockIdentityRegistry: 0xbf81831e8f134a3205004c097cA4E636728Dd268
+MockModularCompliance: 0xb63E57fA3A66236dD0CA65C861E3c6eA928eccBc
+MockClaimIssuerRegistry: 0x067a3c4811F1Bc7eb14555b65A120b0489E2a388
+MockClaimRegistry: 0x20d87A26D31FBda8f1773489cf84847eB889259E
 
-=== CONFIGURATION ===
-Sample SPV ID: SPV_OWNMALI_001
-Sample SPV ID Hash: 0x767b3d18f841f56e980e32f5fec9c2ec9a78fe4e4d38c2a034638bb234e16dcd
-Country: IN
+=== SAMPLE CONFIGURATION ===
+SPV ID: SPV_001
+Asset Name: Test Real Estate
+Asset Symbol: TRE
+Max Supply: 1000000000000000000000000
+SPV ID Hash: 0x4f8560b131808f8e2d58da994be0f9008656ac15840ef3695c37e0725ec75c81
+Deployed SPV Address: 0xe0b52489B30Ab7D26D3a0aaE1353D8779F88ca0B
+
+=== TEST ADDRESSES ===
+Asset Owner: 0x6928Fc433dBE09B1b10bEeDf390B0F00f7476465
+Investor: 0x80F390AB073Ef7d09268e84ddA6E431b5A7dC895
 
 === NEXT STEPS ===
 
-1. Use AssetFactory to deploy new assets via prepareDeploy() and executeDeploy()
-2. Verify addresses on block explorer if needed
-3. Set up proper compliance contracts for production use
-4. Configure additional SPVs as needed
+1. Use AssetFactory.prepareDeploy() to prepare asset deployment
+2. Use AssetFactory.executeDeploy() to deploy and initialize assets
+3. Use OrderManager to create and complete orders
+4. Verify all contracts on block explorer
+5. Set up proper compliance contracts for production
+
+=== USAGE EXAMPLE ===
+// Prepare asset deployment
+assetFactory.prepareDeploy(
+" SPV_001 ",
+" Test Real Estate ",
+" TRE ",
+18 ,
+1000000000000000000000000 ,
+0x0a3f6d9a27d0804c0556e46828bf640ca2ff345dfed062747ad2a7d811aee243 ,
+0x609f839b2dc9db2830fa601f5bf75bcce6ae1e8943d48fbb7683215d014f7315
+);
+
+// Execute asset deployment
+assetFactory.executeDeploy(
+0xbf81831e8f134a3205004c097cA4E636728Dd268 ,
+0xb63E57fA3A66236dD0CA65C861E3c6eA928eccBc ,
+0x067a3c4811F1Bc7eb14555b65A120b0489E2a388 ,
+0x20d87A26D31FBda8f1773489cf84847eB889259E ,
+0xe0b52489B30Ab7D26D3a0aaE1353D8779F88ca0B ,
+0x6928Fc433dBE09B1b10bEeDf390B0F00f7476465
+);
 
 ## Setting up 1 EVM.
 
 ==========================
 
-Chain 51
+Chain 80002
 
-Estimated gas price: 25.000000001 gwei
+Estimated gas price: 50.000000063 gwei
 
-Estimated total gas used for script: 21721555
+Estimated total gas used for script: 24186963
 
-Estimated amount required: 0.543038875021721555 ETH
+Estimated amount required: 1.209348151523778669 POL
 
 ==========================
 
-##### 51
+##### amoy
 
-✅ [Success] Hash: 0x905514cdcdadef63e21b061ed1b25dda494bdc349089b66eacabc2f7bcb88f5f
-Contract Address: 0x455204d34A9D769F7B4017F9cBFf61030239eBba
-Block: 72863107
-Paid: 0.001812087500144967 ETH (144967 gas \* 12.500000001 gwei)
+✅ [Success] Hash: 0x0bac2d78608f3586f5721361fa8ee034eb94bebd99802c38e2a19fa486d746a6
+Contract Address: 0x20d87A26D31FBda8f1773489cf84847eB889259E
+Block: 25709856
+Paid: 0.00634875 POL (126975 gas \* 50 gwei)
 
-##### 51
+##### amoy
 
-✅ [Success] Hash: 0x50f91d56495e49d3dad4dac8ca22b6995e92cbb9feb84ad07c176a140f1c5fc7
-Contract Address: 0x35A104185abb51544E2fC53b50c9eCcAfc54Df81
-Block: 72863107
-Paid: 0.001940437500155235 ETH (155235 gas \* 12.500000001 gwei)
+✅ [Success] Hash: 0xfa0fa12cea227cee636de4f36ca527c3314415573e69faf5b81d1ad3149cfff3
+Contract Address: 0x067a3c4811F1Bc7eb14555b65A120b0489E2a388
+Block: 25709856
+Paid: 0.00600035 POL (120007 gas \* 50 gwei)
 
-##### 51
+##### amoy
 
-✅ [Success] Hash: 0x9640744c22d0ef96d86d6c2e3f6bfbe46ea2c5ffd8cc4315ee99f6906bf5091c
-Contract Address: 0x8b04E4081db22A9D2162e63cb4ff85fA3cEd1986
-Block: 72863107
-Paid: 0.015747637501259811 ETH (1259811 gas \* 12.500000001 gwei)
+✅ [Success] Hash: 0xd006b78e052f2f8b20ca3fd2f74c72238f354291b75a73cd9c796e3269e50f5d
+Block: 25709857
+Paid: 0.00220165 POL (44033 gas \* 50 gwei)
 
-##### 51
+##### amoy
 
-✅ [Success] Hash: 0x09c45381bf7785b94478befeaf836028547832e2943da955dcb6c65b09591620
-Contract Address: 0x45c0C12daB4329678EdC88060Bf071B7d9e50780
-Block: 72863107
-Paid: 0.02366412500189313 ETH (1893130 gas \* 12.500000001 gwei)
+✅ [Success] Hash: 0x5b111db233554a5e88eba6baa195302c7463f78929cadc91f10ad362e0b0b0a3
+Contract Address: 0xbf81831e8f134a3205004c097cA4E636728Dd268
+Block: 25709856
+Paid: 0.00643635 POL (128727 gas \* 50 gwei)
 
-##### 51
+##### amoy
 
-✅ [Success] Hash: 0x6b9c917c09af0ed9eeac030e413aa542cea505a3c1a62eca26d02caee385aa7a
-Contract Address: 0x33674BbcE494FEF432D856661a00439E97Fab9dF
-Block: 72863107
-Paid: 0.001840487500147239 ETH (147239 gas \* 12.500000001 gwei)
+✅ [Success] Hash: 0x9337e31e8e8eca4e8703546e2b597ab0d8789a1bf5832498599428cc15e2e258
+Contract Address: 0xb63E57fA3A66236dD0CA65C861E3c6eA928eccBc
+Block: 25709856
+Paid: 0.00676855 POL (135371 gas \* 50 gwei)
 
-##### 51
+##### amoy
 
-✅ [Success] Hash: 0xefc198dbcdc29a4c634d99c7cf339abd0f6b75859103be2d26f4d9822d635376
-Contract Address: 0x1247879A5dd516F1e01a4dc56602ED7d8Ef4D4DB
-Block: 72863107
-Paid: 0.057228337504578267 ETH (4578267 gas \* 12.500000001 gwei)
+✅ [Success] Hash: 0x7377f98066406f642dc8e6f0ac41f150a1be76275e88e24a1d02beff0b66a81c
+Contract Address: 0x4B666a340218504dd67B223003b1c6f55A4aFaf9
+Block: 25709858
+Paid: 0.08149605 POL (1629921 gas \* 50 gwei)
 
-##### 51
+##### amoy
 
-✅ [Success] Hash: 0x3a3c1c35ea1b680ff06aa7e2e268c929fcc4c30cade30e9c6e40604a1e678e2f
-Contract Address: 0x0711d378CE41f7AF47a064f165F104F9C2CDD656
-Block: 72863107
-Paid: 0.018496825001479746 ETH (1479746 gas \* 12.500000001 gwei)
+✅ [Success] Hash: 0x64ba3b8d2fdbb4ff6e4666daef27c8b1126f7eacaea6ca8aef81c76b89818571
+Block: 25709856
+Paid: 0.00220255 POL (44051 gas \* 50 gwei)
 
-##### 51
+##### amoy
 
-✅ [Success] Hash: 0x4f1b86bc7e4d13f814593c37cee97fb32184f09166acc830e63dc30b5c3838ac
-Contract Address: 0x7719405d9483cE1f0b35A3bE91112ac7e52b5f51
-Block: 72863107
-Paid: 0.001712637500137011 ETH (137011 gas \* 12.500000001 gwei)
+✅ [Success] Hash: 0xb4371b7f53e7a6b754ccba9db937593dbe4363491cdc28a48536e437e2aedd94
+Block: 25709856
+Paid: 0.00120815 POL (24163 gas \* 50 gwei)
 
-##### 51
+##### amoy
 
-✅ [Success] Hash: 0x112d731a642a99248661bae3aa064f3cac0a25d08a3378d9b6584887ddc74367
-Contract Address: 0x81A32299585eFc79CF4E67b9d47dEd3D502bE975
-Block: 72863107
-Paid: 0.017584737501406779 ETH (1406779 gas \* 12.500000001 gwei)
+✅ [Success] Hash: 0x59ebf79fe20e6559a3af6da4e82867cd76c4a3495438de64fca12c9d46419184
+Block: 25709856
+Paid: 0.00220315 POL (44063 gas \* 50 gwei)
 
-##### 51
+##### amoy
 
-✅ [Success] Hash: 0x43d60aeb2f3aea1c17436001ae8bf0dda7e85f17d75053087bdd372cf1322dfc
-Contract Address: 0x12697394761bD7516fbb13F69e70e047B6894Bf4
-Block: 72863107
-Paid: 0.024993562501999485 ETH (1999485 gas \* 12.500000001 gwei)
+✅ [Success] Hash: 0x4fd1ba105b676571fdca58898a49c8b9218705deee3c436ac4fe1e189b372cd6
+Block: 25709856
+Paid: 0.00220315 POL (44063 gas \* 50 gwei)
 
-##### 51
+##### amoy
 
-✅ [Success] Hash: 0x5e2012127291ec77a61a2e0a6545d06d5feca87eae53bc01c3ff83ebbcb42e77
-Contract Address: 0xfe19FCb1649f871D49eb9066bB559EA395A82da8
-Block: 72863107
-Paid: 0.003133387500250671 ETH (250671 gas \* 12.500000001 gwei)
+✅ [Success] Hash: 0x4fa9a8b7d347b19402a1c5d6d8798718fd632b19f3643ce8169e67c6205b3bde
+Contract Address: 0x8022e483fc5Ab06debccA80280EC4BbD6dCb3239
+Block: 25709858
+Paid: 0.18577155 POL (3715431 gas \* 50 gwei)
 
-##### 51
+##### amoy
 
-✅ [Success] Hash: 0x2f97bbde932d6f9073e3eb4712860b374e7014d360a30e918f7b4bde53163b96
-Contract Address: 0x9257cB69c5953C7AB87715e4CAb8641954f26ad8
-Block: 72863107
-Paid: 0.003596487500287719 ETH (287719 gas \* 12.500000001 gwei)
+✅ [Success] Hash: 0x1a3cb65a8a7a2fb6e80f2773c310db283db9ba3974ad6e79378d90a23527ce14
+Contract Address: 0x4Adb19F36C71A3598d908FC306bD46621AcD710d
+Block: 25709858
+Paid: 0.10594365 POL (2118873 gas \* 50 gwei)
 
-##### 51
+##### amoy
 
-✅ [Success] Hash: 0x2dccddfbf4860cacba5acec678afa3254eb7542e72fc20e93079f19664a7cc82
-Contract Address: 0x087c308Be612dC52f5357abe7809Ae798E893aa5
-Block: 72863107
-Paid: 0.032141650002571332 ETH (2571332 gas \* 12.500000001 gwei)
+✅ [Success] Hash: 0x2915e75960e81953ba8d5fb99558ae37b1e6608bd2de210ed3df5b869f0a8a0c
+Contract Address: 0x5B3eeAb8A7FB63A7DddbcA416dA827D85f09842B
+Block: 25709858
+Paid: 0.0140633 POL (281266 gas \* 50 gwei)
 
-##### 51
+##### amoy
 
-✅ [Success] Hash: 0x5f57ed7cf09545ae47508009a1a0a34090150bef844d43d75599baf2d9293e21
-Contract Address: 0xe42eE8C6ca221b582fd8Fb93476DB1c47E08e244
-Block: 72863107
-Paid: 0.00408662500032693 ETH (326930 gas \* 12.500000001 gwei)
+✅ [Success] Hash: 0x418ca499d955a66743dec2d477471348bdb03f9b21be041c2916b297091101ec
+Contract Address: 0x88f866AA43e89249e7a08f53090d9A898950457f
+Block: 25709858
+Paid: 0.05156615 POL (1031323 gas \* 50 gwei)
 
-##### 51
+##### amoy
 
-✅ [Success] Hash: 0xa49be26934a5504a9bb46d8d7aeae72d96be25e7a06ccac629f2b56b2b4d4ad8
-Contract Address: 0x36c3DaC2ABE6D56e1BEc80992DeB1086d0733D79
-Block: 72863107
-Paid: 0.032560812502604865 ETH (2604865 gas \* 12.500000001 gwei)
+✅ [Success] Hash: 0x75b994da99e35b71458d22b5b6ac10bd3ac5c0901fd56d1076d2246ebbdff783
+Contract Address: 0x2CFEa40B797044D119C3c58e2994EcbB11b605bA
+Block: 25709858
+Paid: 0.01062775 POL (212555 gas \* 50 gwei)
 
-##### 51
+##### amoy
 
-✅ [Success] Hash: 0x0f15d8534b5e0df864caa278ddeddbee252f20e9995987032314a86f4d45af9b
-Contract Address: 0x1bfE79c579c72f43D07F5F43878afdBD09a2726a
-Block: 72863107
-Paid: 0.004344450000347556 ETH (347556 gas \* 12.500000001 gwei)
+✅ [Success] Hash: 0xf71feeeeee9809863977c50bd64ad8d8e63b792559f85b2774218fcf3f841fa9
+Contract Address: 0x1Ed4661C92Ae57215EFE17B406fd6289b63e25Ae
+Block: 25709858
+Paid: 0.05737535 POL (1147507 gas \* 50 gwei)
 
-##### 51
+##### amoy
 
-✅ [Success] Hash: 0x5b300de0a3c3acad994e20c38a30b26b4846af09912fb8d7ad82a7b9210f7b8f
-Block: 72863107
-Paid: 0.000651925000052154 ETH (52154 gas \* 12.500000001 gwei)
+✅ [Success] Hash: 0x76494ac616c4b70f8397223e3759e7451d72d040b3537ec9f014069028cefc66
+Contract Address: 0x9d00187AdEaCCbE819E73c62de38d175F0F55143
+Block: 25709858
+Paid: 0.0770467 POL (1540934 gas \* 50 gwei)
 
-##### 51
+##### amoy
 
-✅ [Success] Hash: 0x5e3afe5ee2e00746e3ba954a6438d0149054a9e4c2b244497dd03e8a1342b117
-Contract Address: 0xEAFaF64aDbc6a626261B4dC5aAED112cC6844bE5
-Block: 72863107
-Paid: 0.004100137500328011 ETH (328011 gas \* 12.500000001 gwei)
+✅ [Success] Hash: 0xfac9f5b21a57d460dff2895a49a04f88613d99dc1966421ab5b0dcc24e758edd
+Contract Address: 0xA1A9624164267451B94D0277D9f5B624714d8F52
+Block: 25709858
+Paid: 0.0603165 POL (1206330 gas \* 50 gwei)
 
-##### 51
+##### amoy
 
-✅ [Success] Hash: 0x49d85edde94d54885a7003d9b6480845f50046455701d44ecac6d6e34f47fb4c
-Block: 72863107
-Paid: 0.00216562500017325 ETH (173250 gas \* 12.500000001 gwei)
+✅ [Success] Hash: 0x4509801f63dcacc47cc175641793e068bebd7ceb46d6f9decddf02de706e4495
+Contract Address: 0x0177d1e6cB5D3B0B1d0727Cac1A74FaDcA8Bee95
+Block: 25709858
+Paid: 0.01423475 POL (284695 gas \* 50 gwei)
 
-##### 51
+##### amoy
 
-✅ [Success] Hash: 0x64dee85456c75c109b6a30df44aa3ad2386ced3fdb50a522ac13d77b75256192
-Block: 72863107
-Paid: 0.000567037500045363 ETH (45363 gas \* 12.500000001 gwei)
+✅ [Success] Hash: 0xc02c69b1ece28906e0d9af36f10ac84b3fff1ebb6da0d6413778107a28f9649c
+Contract Address: 0xcb960554b0b4aCc21c23ddD03D087a4af82e97b4
+Block: 25709858
+Paid: 0.07500055 POL (1500011 gas \* 50 gwei)
 
-##### 51
+##### amoy
 
-✅ [Success] Hash: 0xcc1254ecd7ece14955837a28ac7619712acca449f47c907ddefb9f11c2a34657
-Block: 72863107
-Paid: 0.000318287500025463 ETH (25463 gas \* 12.500000001 gwei)
+✅ [Success] Hash: 0xe3d61127f3ef6700160a97b8fcb3f0d641321f51017f8abf8a4b8a01a076b789
+Block: 25709858
+Paid: 0.0024615 POL (49230 gas \* 50 gwei)
 
-##### 51
+##### amoy
 
-✅ [Success] Hash: 0x2ae7282e399de10329a06468f7b4d79be377d23cdf246df32694a388b40a7810
-Block: 72863107
-Paid: 0.000566662500045333 ETH (45333 gas \* 12.500000001 gwei)
+✅ [Success] Hash: 0x04f31854583968d4f4394f9cb74b5278aec9c4932f1665f7c615a59641f19188
+Contract Address: 0x572aF0767931cad2A78D9fb1eeC737C781Cc5BdC
+Block: 25709858
+Paid: 0.105372 POL (2107440 gas \* 50 gwei)
 
-✅ Sequence #1 on 51 | Total Paid: 0.253253962520260317 ETH (20260317 gas \* avg 12.500000001 gwei)
+##### amoy
+
+✅ [Success] Hash: 0x0fdf8e446f58472202c6214c1266bcde4af549c7d912b05a8f48d0d7783acc8e
+Block: 25709858
+Paid: 0.04944915 POL (988983 gas \* 50 gwei)
+
+✅ Sequence #1 on amoy | Total Paid: 0.9262976 POL (18525952 gas \* avg 50 gwei)
 
 ==========================
 
 ONCHAIN EXECUTION COMPLETE & SUCCESSFUL.
-
-##
-
-Start verification for (17) contracts
-Start verifying contract `0x33674BbcE494FEF432D856661a00439E97Fab9dF` deployed on 51
-EVM version: paris
-Compiler version: 0.8.24
-Optimizations: 200
-Attempting to verify on Sourcify. Pass the --etherscan-api-key <API_KEY> to verify on Etherscan, or use the --verifier flag to verify on another provider.
-
-Submitting verification for [MockIdentityRegistry] "0x33674BbcE494FEF432D856661a00439E97Fab9dF".
-Contract successfully verified
-Start verifying contract `0x35A104185abb51544E2fC53b50c9eCcAfc54Df81` deployed on 51
-EVM version: paris
-Compiler version: 0.8.24
-Optimizations: 200
-Attempting to verify on Sourcify. Pass the --etherscan-api-key <API_KEY> to verify on Etherscan, or use the --verifier flag to verify on another provider.
-
-Submitting verification for [MockModularCompliance] "0x35A104185abb51544E2fC53b50c9eCcAfc54Df81".
-Contract successfully verified
-Start verifying contract `0x7719405d9483cE1f0b35A3bE91112ac7e52b5f51` deployed on 51
-EVM version: paris
-Compiler version: 0.8.24
-Optimizations: 200
-Attempting to verify on Sourcify. Pass the --etherscan-api-key <API_KEY> to verify on Etherscan, or use the --verifier flag to verify on another provider.
-
-Submitting verification for [MockClaimIssuerRegistry] "0x7719405d9483cE1f0b35A3bE91112ac7e52b5f51".
-Contract successfully verified
-Start verifying contract `0x455204d34A9D769F7B4017F9cBFf61030239eBba` deployed on 51
-EVM version: paris
-Compiler version: 0.8.24
-Optimizations: 200
-Attempting to verify on Sourcify. Pass the --etherscan-api-key <API_KEY> to verify on Etherscan, or use the --verifier flag to verify on another provider.
-
-Submitting verification for [MockClaimRegistry] "0x455204d34A9D769F7B4017F9cBFf61030239eBba".
-Contract successfully verified
-Start verifying contract `0x12697394761bD7516fbb13F69e70e047B6894Bf4` deployed on 51
-EVM version: paris
-Compiler version: 0.8.24
-Optimizations: 200
-Attempting to verify on Sourcify. Pass the --etherscan-api-key <API_KEY> to verify on Etherscan, or use the --verifier flag to verify on another provider.
-
-Submitting verification for [OwnmaliRegistry] "0x12697394761bD7516fbb13F69e70e047B6894Bf4".
-Contract successfully verified
-Start verifying contract `0x1247879A5dd516F1e01a4dc56602ED7d8Ef4D4DB` deployed on 51
-EVM version: paris
-Compiler version: 0.8.24
-Optimizations: 200
-Attempting to verify on Sourcify. Pass the --etherscan-api-key <API_KEY> to verify on Etherscan, or use the --verifier flag to verify on another provider.
-
-Submitting verification for [OwnmaliAsset] "0x1247879A5dd516F1e01a4dc56602ED7d8Ef4D4DB".
-Contract successfully verified
-Start verifying contract `0x81A32299585eFc79CF4E67b9d47dEd3D502bE975` deployed on 51
-EVM version: paris
-Compiler version: 0.8.24
-Optimizations: 200
-Attempting to verify on Sourcify. Pass the --etherscan-api-key <API_KEY> to verify on Etherscan, or use the --verifier flag to verify on another provider.
-
-Submitting verification for [OwnmaliAssetManager] "0x81A32299585eFc79CF4E67b9d47dEd3D502bE975".
-Contract successfully verified
-Start verifying contract `0x0711d378CE41f7AF47a064f165F104F9C2CDD656` deployed on 51
-EVM version: paris
-Compiler version: 0.8.24
-Optimizations: 200
-Attempting to verify on Sourcify. Pass the --etherscan-api-key <API_KEY> to verify on Etherscan, or use the --verifier flag to verify on another provider.
-
-Submitting verification for [OwnmaliOrderManager] "0x0711d378CE41f7AF47a064f165F104F9C2CDD656".
-Contract successfully verified
-Start verifying contract `0x8b04E4081db22A9D2162e63cb4ff85fA3cEd1986` deployed on 51
-EVM version: paris
-Compiler version: 0.8.24
-Optimizations: 200
-Attempting to verify on Sourcify. Pass the --etherscan-api-key <API_KEY> to verify on Etherscan, or use the --verifier flag to verify on another provider.
-
-Submitting verification for [OwnmaliSPV] "0x8b04E4081db22A9D2162e63cb4ff85fA3cEd1986".
-Contract successfully verified
-Start verifying contract `0x45c0C12daB4329678EdC88060Bf071B7d9e50780` deployed on 51
-EVM version: paris
-Compiler version: 0.8.24
-Optimizations: 200
-Attempting to verify on Sourcify. Pass the --etherscan-api-key <API_KEY> to verify on Etherscan, or use the --verifier flag to verify on another provider.
-
-Submitting verification for [OwnmaliDAO] "0x45c0C12daB4329678EdC88060Bf071B7d9e50780".
-Contract successfully verified
-Start verifying contract `0x36c3DaC2ABE6D56e1BEc80992DeB1086d0733D79` deployed on 51
-EVM version: paris
-Compiler version: 0.8.24
-Optimizations: 200
-Attempting to verify on Sourcify. Pass the --etherscan-api-key <API_KEY> to verify on Etherscan, or use the --verifier flag to verify on another provider.
-
-Submitting verification for [OwnmaliFinancialLedger] "0x36c3DaC2ABE6D56e1BEc80992DeB1086d0733D79".
-Contract successfully verified
-Start verifying contract `0x087c308Be612dC52f5357abe7809Ae798E893aa5` deployed on 51
-EVM version: paris
-Compiler version: 0.8.24
-Optimizations: 200
-Attempting to verify on Sourcify. Pass the --etherscan-api-key <API_KEY> to verify on Etherscan, or use the --verifier flag to verify on another provider.
-
-Submitting verification for [OwnmaliAssetFactory] "0x087c308Be612dC52f5357abe7809Ae798E893aa5".
-Contract successfully verified
-Start verifying contract `0xfe19FCb1649f871D49eb9066bB559EA395A82da8` deployed on 51
-EVM version: paris
-Compiler version: 0.8.24
-Optimizations: 200
-Constructor args: 00000000000000000000000012697394761bd7516fbb13f69e70e047b6894bf4000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000048129fc1c00000000000000000000000000000000000000000000000000000000
-Attempting to verify on Sourcify. Pass the --etherscan-api-key <API_KEY> to verify on Etherscan, or use the --verifier flag to verify on another provider.
-
-Submitting verification for [ERC1967Proxy] "0xfe19FCb1649f871D49eb9066bB559EA395A82da8".
-Contract successfully verified
-Start verifying contract `0x9257cB69c5953C7AB87715e4CAb8641954f26ad8` deployed on 51
-EVM version: paris
-Compiler version: 0.8.24
-Optimizations: 200
-Constructor args: 00000000000000000000000036c3dac2abe6d56e1bec80992deb1086d0733d7900000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000024c4d66de8000000000000000000000000fda522b8c863ed7abf681d0c86cc0c5dcb95d4e600000000000000000000000000000000000000000000000000000000
-Attempting to verify on Sourcify. Pass the --etherscan-api-key <API_KEY> to verify on Etherscan, or use the --verifier flag to verify on another provider.
-
-Submitting verification for [ERC1967Proxy] "0x9257cB69c5953C7AB87715e4CAb8641954f26ad8".
-Contract successfully verified
-Start verifying contract `0x1bfE79c579c72f43D07F5F43878afdBD09a2726a` deployed on 51
-EVM version: paris
-Compiler version: 0.8.24
-Optimizations: 200
-Constructor args: 00000000000000000000000045c0c12dab4329678edc88060bf071b7d9e50780000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000c4bbee26810000000000000000000000000000000000000000000000000000000000000000000000000000000000000000fda522b8c863ed7abf681d0c86cc0c5dcb95d4e6000000000000000000000000000000000000000000000000000000000000003200000000000000000000000000000000000000000000000000000000000186a0000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000003200000000000000000000000000000000000000000000000000000000
-Attempting to verify on Sourcify. Pass the --etherscan-api-key <API_KEY> to verify on Etherscan, or use the --verifier flag to verify on another provider.
-
-Submitting verification for [ERC1967Proxy] "0x1bfE79c579c72f43D07F5F43878afdBD09a2726a".
-Contract successfully verified
-Start verifying contract `0xe42eE8C6ca221b582fd8Fb93476DB1c47E08e244` deployed on 51
-EVM version: paris
-Compiler version: 0.8.24
-Optimizations: 200
-Constructor args: 0000000000000000000000008b04e4081db22a9d2162e63cb4ff85fa3ced1986000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000001048182e70700000000000000000000000000000000000000000000000000000000000000c00000000000000000000000001bfe79c579c72f43d07f5f43878afdbd09a2726a0000000000000000000000009257cb69c5953c7ab87715e4cab8641954f26ad8000000000000000000000000fe19fcb1649f871d49eb9066bb559ea395a82da80000000000000000000000001247879a5dd516f1e01a4dc56602ed7d8ef4d4db000000000000000000000000fda522b8c863ed7abf681d0c86cc0c5dcb95d4e6000000000000000000000000000000000000000000000000000000000000000f5350565f4f574e4d414c495f303031000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
-Attempting to verify on Sourcify. Pass the --etherscan-api-key <API_KEY> to verify on Etherscan, or use the --verifier flag to verify on another provider.
-
-Submitting verification for [ERC1967Proxy] "0xe42eE8C6ca221b582fd8Fb93476DB1c47E08e244".
-Contract successfully verified
-Start verifying contract `0xEAFaF64aDbc6a626261B4dC5aAED112cC6844bE5` deployed on 51
-EVM version: paris
-Compiler version: 0.8.24
-Optimizations: 200
-Constructor args: 000000000000000000000000087c308be612dc52f5357abe7809ae798e893aa5000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000a41459457a000000000000000000000000fe19fcb1649f871d49eb9066bb559ea395a82da80000000000000000000000001247879a5dd516f1e01a4dc56602ed7d8ef4d4db00000000000000000000000081a32299585efc79cf4e67b9d47ded3d502be9750000000000000000000000000711d378ce41f7af47a064f165f104f9c2cdd656000000000000000000000000fda522b8c863ed7abf681d0c86cc0c5dcb95d4e600000000000000000000000000000000000000000000000000000000
-Attempting to verify on Sourcify. Pass the --etherscan-api-key <API_KEY> to verify on Etherscan, or use the --verifier flag to verify on another provider.
-
-Submitting verification for [ERC1967Proxy] "0xEAFaF64aDbc6a626261B4dC5aAED112cC6844bE5".
-Contract successfully verified
-All (17) contracts were verified!

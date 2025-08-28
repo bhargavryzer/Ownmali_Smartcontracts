@@ -11,7 +11,7 @@ import {OwnmaliOrderManager} from "../src/Ownmali_OrderManager.sol";
 import {OwnmaliSPV} from "../src/Ownmali_SPV.sol";
 import {OwnmaliDAO} from "../src/Ownmali_DAO.sol";
 import {OwnmaliFinancialLedger} from "../src/Ownmali_FinancialLedger.sol";
-
+import {OwnmaliSPVFactory} from "../src/Ownmali_SPV_Factory.sol";
 import "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol";
 
 contract MockIdentityRegistry {
@@ -81,8 +81,8 @@ contract MockValidationLibrary {
     }
 }
 
-contract OwnmaliAssetFactoryTest is Test {
-    OwnmaliAssetFactory public factory;
+contract ContractFlow is Test {
+    OwnmaliAssetFactory public ownmaliAssetFactory;
     OwnmaliRegistry public registry;
     OwnmaliAsset public ownmaliAsset;
     OwnmaliAssetManager public ownmaliAssetManager;
@@ -90,6 +90,7 @@ contract OwnmaliAssetFactoryTest is Test {
     OwnmaliSPV public ownmaliSPV;
     OwnmaliDAO public ownmaliDAO;
     OwnmaliFinancialLedger public ownmaliFinancialLedger;
+    OwnmaliSPVFactory public ownmaliSPVFactory;
 
     MockIdentityRegistry public identityRegistry;
     MockModularCompliance public compliance;
@@ -123,7 +124,7 @@ contract OwnmaliAssetFactoryTest is Test {
 
         registry = new OwnmaliRegistry();
         registry.initialize();
-        registry.registerSPV(spvIdHash, ASSET_NAME, true, COUNTRY, keccak256("meta"));
+
 
         ownmaliAsset = new OwnmaliAsset();
 
@@ -131,35 +132,29 @@ contract OwnmaliAssetFactoryTest is Test {
         ownmaliOrderManager = new OwnmaliOrderManager();
 
         ownmaliDAO = new OwnmaliDAO();
-        ownmaliDAO.initialize(address(ownmaliSPV), admin, 100000, 1000000000000, 50, 50);
 
         ownmaliFinancialLedger = new OwnmaliFinancialLedger();
-        ownmaliFinancialLedger.initialize(admin);
 
         ownmaliSPV = new OwnmaliSPV();
-        ownmaliSPV.initialize(
-            SPV_ID,
-            address(ownmaliDAO),
-            address(ownmaliFinancialLedger),
-            address(registry),
-            address(ownmaliAsset),
-            admin
-        );
+ 
+        ownmaliSPVFactory = new OwnmaliSPVFactory();
+        ownmaliSPVFactory.initialize(address(registry), address(ownmaliSPV), address(ownmaliDAO), address(ownmaliFinancialLedger), admin);
+        ownmaliSPVFactory.deploySPV(SPV_ID,ASSET_NAME,admin,META_CID);
+        
 
-        factory = new OwnmaliAssetFactory();
-        factory.initialize(
+        ownmaliAssetFactory = new OwnmaliAssetFactory();
+        ownmaliAssetFactory.initialize(
             address(registry), address(ownmaliAsset), address(ownmaliAssetManager), address(ownmaliOrderManager), admin
         );
 
-        factory.setSPVAddress(spvIdHash, address(ownmaliSPV));
-        // ownmaliOrderManager.initialize(address(ownmaliAsset), address(ownmaliAssetManager), assetOwner, admin);
-        // ownmaliAssetManager.initialize(admin, address(ownmaliSPV),spvIdHash, ASSET_ID, assetOwner,address(ownmaliAsset));
+        ownmaliAssetFactory.setSPVAddress(spvIdHash, address(ownmaliSPV));
 
         vm.stopPrank();
+
+
         vm.startPrank(assetOwner);
         ownmaliAsset.setIdentityRegistry(address(identityRegistry));
         ownmaliAsset.setCompliance(address(compliance));
-        
         vm.stopPrank();
 
     }
@@ -167,9 +162,9 @@ contract OwnmaliAssetFactoryTest is Test {
     function testExecuteDeploySuccess() public {
         // First prepare
         vm.startPrank(admin);
-        factory.prepareDeploy(SPV_ID, ASSET_NAME, ASSET_SYMBOL, DECIMALS, MAX_SUPPLY, ASSET_ID, META_CID);
+        ownmaliAssetFactory.prepareDeploy(SPV_ID, ASSET_NAME, ASSET_SYMBOL, DECIMALS, MAX_SUPPLY, ASSET_ID, META_CID);
 
-        factory.executeDeploy(
+        ownmaliAssetFactory.executeDeploy(
             address(identityRegistry),
             address(compliance),
             address(issuerRegistry),
@@ -179,9 +174,9 @@ contract OwnmaliAssetFactoryTest is Test {
         );
 
         // Verify assets were registered
-        address[] memory assets = factory.getAssetsOfSPV(spvIdHash);
+        address[] memory assets = ownmaliAssetFactory.getAssetsOfSPV(spvIdHash);
         assertEq(assets.length, 1);
-        assertEq(factory.spvOfAsset(assets[0]), spvIdHash);
+        assertEq(ownmaliAssetFactory.spvOfAsset(assets[0]), spvIdHash);
 
         // Verify SPV was updated
         assertEq(ownmaliSPV.assetTokenContract(), assets[0]);
@@ -190,9 +185,9 @@ contract OwnmaliAssetFactoryTest is Test {
 
     modifier initialize_Asset_AssetMngr_OrderMngr() {
         vm.startPrank(admin);
-        factory.prepareDeploy(SPV_ID, ASSET_NAME, ASSET_SYMBOL, DECIMALS, MAX_SUPPLY, ASSET_ID, META_CID);
+        ownmaliAssetFactory.prepareDeploy(SPV_ID, ASSET_NAME, ASSET_SYMBOL, DECIMALS, MAX_SUPPLY, ASSET_ID, META_CID);
 
-        factory.executeDeploy(
+        ownmaliAssetFactory.executeDeploy(
             address(identityRegistry),
             address(compliance),
             address(issuerRegistry),
@@ -202,11 +197,11 @@ contract OwnmaliAssetFactoryTest is Test {
         );
 
         // Get the deployed proxy addresses and update the test variables
-        address[] memory assets = factory.getAssetsOfSPV(spvIdHash);
+        address[] memory assets = ownmaliAssetFactory.getAssetsOfSPV(spvIdHash);
         address asset = assets[0];
         ownmaliAsset = OwnmaliAsset(asset);
-        ownmaliAssetManager = OwnmaliAssetManager(factory.assetManagerOf(asset));
-        ownmaliOrderManager = OwnmaliOrderManager(factory.orderManagerOf(asset));
+        ownmaliAssetManager = OwnmaliAssetManager(ownmaliAssetFactory.assetManagerOf(asset));
+        ownmaliOrderManager = OwnmaliOrderManager(ownmaliAssetFactory.orderManagerOf(asset));
 
         // Bind token to compliance module
         compliance.bindToken(asset);
@@ -245,11 +240,11 @@ contract OwnmaliAssetFactoryTest is Test {
     }
 
     function testInitialization() public {
-        assertEq(address(factory.registry()), address(registry));
-        assertEq(factory.assetImpl(), address(ownmaliAsset));
-        assertEq(factory.assetMgrImpl(), address(ownmaliAssetManager));
-        assertEq(factory.orderMgrImpl(), address(ownmaliOrderManager));
-        assertTrue(factory.hasRole(factory.DEFAULT_ADMIN_ROLE(), admin));
+        assertEq(address(ownmaliAssetFactory.registry()), address(registry));
+        assertEq(ownmaliAssetFactory.assetImpl(), address(ownmaliAsset));
+        assertEq(ownmaliAssetFactory.assetMgrImpl(), address(ownmaliAssetManager));
+        assertEq(ownmaliAssetFactory.orderMgrImpl(), address(ownmaliOrderManager));
+        assertTrue(ownmaliAssetFactory.hasRole(ownmaliAssetFactory.DEFAULT_ADMIN_ROLE(), admin));
     }
 
     function testInitializationWithZeroAddresses() public {
@@ -267,20 +262,20 @@ contract OwnmaliAssetFactoryTest is Test {
 
     function testCannotInitializeTwice() public {
         vm.expectRevert();
-        factory.initialize(
+        ownmaliAssetFactory.initialize(
             address(registry), address(ownmaliAsset), address(ownmaliAssetManager), address(ownmaliOrderManager), admin
         );
     }
 
     function testPrepareDeploy() public {
-        factory.prepareDeploy(SPV_ID, ASSET_NAME, ASSET_SYMBOL, DECIMALS, MAX_SUPPLY, ASSET_ID, META_CID);
+        ownmaliAssetFactory.prepareDeploy(SPV_ID, ASSET_NAME, ASSET_SYMBOL, DECIMALS, MAX_SUPPLY, ASSET_ID, META_CID);
     }
 
     function testPrepareDeployWhenPaused() public {
         vm.prank(admin);
-        factory.pause();
+        ownmaliAssetFactory.pause();
 
         vm.expectRevert();
-        factory.prepareDeploy(SPV_ID, ASSET_NAME, ASSET_SYMBOL, DECIMALS, MAX_SUPPLY, ASSET_ID, META_CID);
+        ownmaliAssetFactory.prepareDeploy(SPV_ID, ASSET_NAME, ASSET_SYMBOL, DECIMALS, MAX_SUPPLY, ASSET_ID, META_CID);
     }
 }

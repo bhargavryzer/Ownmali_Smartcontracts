@@ -14,9 +14,10 @@ import {OwnmaliOrderManager} from "../src/Ownmali_OrderManager.sol";
 import {OwnmaliSPV} from "../src/Ownmali_SPV.sol";
 import {OwnmaliDAO} from "../src/Ownmali_DAO.sol";
 import {OwnmaliFinancialLedger} from "../src/Ownmali_FinancialLedger.sol";
+import {OwnmaliSPVFactory} from "../src/Ownmali_SPV_Factory.sol";
 
 contract DeployOwnmaliScript is Script {
-    // Contract instances - Implementation contracts
+    // Implementation contracts
     OwnmaliAssetFactory public assetFactoryImpl;
     OwnmaliRegistry public registryImpl;
     OwnmaliAsset public assetImpl;
@@ -25,15 +26,14 @@ contract DeployOwnmaliScript is Script {
     OwnmaliSPV public spvImpl;
     OwnmaliDAO public daoImpl;
     OwnmaliFinancialLedger public financialLedgerImpl;
+    OwnmaliSPVFactory public spvFactoryImpl;
 
-    // Proxy instances
-    ERC1967Proxy public registryProxy;
-    ERC1967Proxy public assetFactoryProxy;
-    ERC1967Proxy public daoProxy;
-    ERC1967Proxy public financialLedgerProxy;
-    ERC1967Proxy public spvProxy;
+    // Proxy contracts (main addresses to use)
+    OwnmaliRegistry public registry;
+    OwnmaliAssetFactory public assetFactory;
+    OwnmaliSPVFactory public spvFactory;
 
-    // Mock compliance contracts for testing (would be replaced with real ones in production)
+    // Mock compliance contracts for testing
     MockIdentityRegistry public identityRegistry;
     MockModularCompliance public compliance;
     MockClaimIssuerRegistry public issuerRegistry;
@@ -43,42 +43,90 @@ contract DeployOwnmaliScript is Script {
     address public deployer;
     address public admin;
 
-    // Network configuration
-    uint256 public constant CHAIN_ID = 51; // XDC Apothem testnet
-    string public constant RPC_URL = "https://xdc-testnet.network";
-
-    // Sample SPV configuration
-    string public constant SAMPLE_SPV_ID = "SPV_OWNMALI_001";
-    string public constant SAMPLE_ASSET_NAME = "Ownmali Real Estate Token";
+    // Test configuration - matches the test contract
+    string public constant SPV_ID = "SPV_001";
+    string public constant ASSET_NAME = "Test Real Estate";
+    string public constant ASSET_SYMBOL = "TRE";
     string public constant COUNTRY = "IN";
-    uint256 public constant DAO_TOKEN_SUPPLY = 100000;
-    uint256 public constant DAO_PROPOSAL_THRESHOLD = 10; // 10% threshold for proposals
-    uint256 public constant DAO_VOTING_PERIOD = 50;
-    uint256 public constant DAO_VOTING_DELAY = 50;
+    uint8 public constant DECIMALS = 18;
+    uint256 public constant MAX_SUPPLY = 1000000 * 10 ** 18;
+    bytes32 public constant ASSET_ID = keccak256("asset_001");
+    bytes32 public constant META_CID = keccak256("QmTest");
+
+    // Additional addresses for testing
+    address public assetOwner;
+    address public investor;
 
     function run() external {
-        // Get deployer from private key
+        // Get deployment configuration
         uint256 deployerPrivateKey = vm.envUint("PRIVATE_KEY");
         deployer = vm.rememberKey(deployerPrivateKey);
-        
-        // Set admin (can be same as deployer or different address)
         admin = vm.envOr("ADMIN_ADDRESS", deployer);
+        
+        // Create test addresses
+        assetOwner = makeAddr("ASSET_OWNER");
+        investor = makeAddr("INVESTOR");
 
+        console.log("=== OWNMALI DEPLOYMENT STARTING ===");
         console.log("Deployer:", deployer);
         console.log("Admin:", admin);
-        console.log("Deploying Ownmali Protocol to network...");
+        console.log("Asset Owner:", assetOwner);
+        console.log("Investor:", investor);
 
         vm.startBroadcast(deployer);
 
-        // 1. Deploy mock compliance contracts (for testnet)
-        console.log("Deploying mock compliance contracts...");
+            // Step 1: Deploy mock compliance contracts
+            _deployMockContracts();
+
+            // Step 2: Deploy implementation contracts
+            _deployImplementations();
+
+            // Step 3: Deploy and initialize core proxies
+            _deployAndInitializeCore();
+
+            // Step 4: Deploy and initialize SPV Factory
+            _deployAndInitializeSPVFactory();
+
+            // Step 5: Deploy and initialize Asset Factory
+            _deployAndInitializeAssetFactory();
+
+            // Step 6: Set up relationships between contracts
+            _setupContractRelationships();
+
+            // Step 7: Verification tests (similar to the test contract)
+            _runVerificationTests();
+
+            console.log("=== DEPLOYMENT COMPLETED SUCCESSFULLY ===");
+
+
+        vm.stopBroadcast();
+
+        // Print deployment summary
+        _printDeploymentSummary();
+    }
+
+    function _deployMockContracts() internal {
+        console.log("Step 1: Deploying mock compliance contracts...");
+        
         identityRegistry = new MockIdentityRegistry();
         compliance = new MockModularCompliance();
         issuerRegistry = new MockClaimIssuerRegistry();
         claimRegistry = new MockClaimRegistry();
 
-        // 2. Deploy implementation contracts
-        console.log("Deploying implementation contracts...");
+        // Set up initial verifications
+        identityRegistry.setVerified(admin, true);
+        identityRegistry.setVerified(deployer, true);
+        identityRegistry.setVerified(assetOwner, true);
+        identityRegistry.setVerified(investor, true);
+        
+        issuerRegistry.setTrustedIssuer(admin, true);
+
+        console.log("Mock contracts deployed successfully");
+    }
+
+    function _deployImplementations() internal {
+        console.log("Step 2: Deploying implementation contracts...");
+        
         registryImpl = new OwnmaliRegistry();
         assetImpl = new OwnmaliAsset();
         assetManagerImpl = new OwnmaliAssetManager();
@@ -86,83 +134,116 @@ contract DeployOwnmaliScript is Script {
         spvImpl = new OwnmaliSPV();
         daoImpl = new OwnmaliDAO();
         financialLedgerImpl = new OwnmaliFinancialLedger();
+        spvFactoryImpl = new OwnmaliSPVFactory();
         assetFactoryImpl = new OwnmaliAssetFactory();
 
-        // 3. Deploy and initialize Registry proxy
-        console.log("Deploying and initializing Registry proxy...");
+        console.log("Implementation contracts deployed successfully");
+    }
+
+    function _deployAndInitializeCore() internal {
+        console.log("Step 3: Deploying and initializing core proxies...");
+        
+        // Deploy Registry proxy
         bytes memory registryInitData = abi.encodeWithSignature("initialize()");
-        registryProxy = new ERC1967Proxy(address(registryImpl), registryInitData);
+        ERC1967Proxy registryProxy = new ERC1967Proxy(address(registryImpl), registryInitData);
+        registry = OwnmaliRegistry(address(registryProxy));
 
-        // 4. Deploy and initialize FinancialLedger proxy
-        console.log("Deploying and initializing FinancialLedger proxy...");
-        bytes memory ledgerInitData = abi.encodeWithSignature("initialize(address)", admin);
-        financialLedgerProxy = new ERC1967Proxy(address(financialLedgerImpl), ledgerInitData);
+        // Verify Registry initialization
+        require(address(registry) != address(0), "Registry proxy deployment failed");
+        
+        console.log("Core proxies deployed and initialized successfully");
+    }
 
-        // 5. Deploy and initialize DAO proxy (temporary initialization, will be updated)
-        console.log("Deploying and initializing DAO proxy...");
-        bytes memory daoInitData = abi.encodeWithSignature(
-            "initialize(address,address,uint48,uint256,uint256,uint256)",
-            address(0), // SPV address - will be set later
-            admin,
-            uint48(DAO_VOTING_PERIOD), // period
-            DAO_TOKEN_SUPPLY, // minTokens
-            DAO_PROPOSAL_THRESHOLD, // thresholdPct
-            50 // quorumPct
-        );
-        daoProxy = new ERC1967Proxy(address(daoImpl), daoInitData);
-
-        // 6. Deploy and initialize SPV proxy
-        console.log("Deploying and initializing SPV proxy...");
-        bytes memory spvInitData = abi.encodeWithSignature(
-            "initialize(string,address,address,address,address,address)",
-            SAMPLE_SPV_ID,
-            address(daoProxy),
-            address(financialLedgerProxy),
-            address(registryProxy),
-            address(assetImpl),
+    function _deployAndInitializeSPVFactory() internal {
+        console.log("Step 4: Deploying and initializing SPV Factory...");
+        
+        bytes memory spvFactoryInitData = abi.encodeWithSignature(
+            "initialize(address,address,address,address,address)",
+            address(registry),
+            address(spvImpl),
+            address(daoImpl),
+            address(financialLedgerImpl),
             admin
         );
-        spvProxy = new ERC1967Proxy(address(spvImpl), spvInitData);
+        
+        ERC1967Proxy spvFactoryProxy = new ERC1967Proxy(address(spvFactoryImpl), spvFactoryInitData);
+        spvFactory = OwnmaliSPVFactory(address(spvFactoryProxy));
 
-        // 7. Deploy and initialize AssetFactory proxy
-        console.log("Deploying and initializing AssetFactory proxy...");
-        bytes memory factoryInitData = abi.encodeWithSignature(
+        // Verify SPV Factory initialization
+        require(address(spvFactory) != address(0), "SPV Factory proxy deployment failed");
+        require(address(spvFactory.registry()) == address(registry), "SPV Factory registry not set correctly");
+
+        console.log("SPV Factory deployed and initialized successfully");
+    }
+
+    function _deployAndInitializeAssetFactory() internal {
+        console.log("Step 5: Deploying and initializing Asset Factory...");
+        
+        bytes memory assetFactoryInitData = abi.encodeWithSignature(
             "initialize(address,address,address,address,address)",
-            address(registryProxy),
+            address(registry),
             address(assetImpl),
             address(assetManagerImpl),
             address(orderManagerImpl),
             admin
         );
-        assetFactoryProxy = new ERC1967Proxy(address(assetFactoryImpl), factoryInitData);
+        
+        ERC1967Proxy assetFactoryProxy = new ERC1967Proxy(address(assetFactoryImpl), assetFactoryInitData);
+        assetFactory = OwnmaliAssetFactory(address(assetFactoryProxy));
 
-        // 8. Register sample SPV in registry
-        console.log("Registering sample SPV...");
-        bytes32 spvIdHash = keccak256(bytes(SAMPLE_SPV_ID));
-        bytes32 metaCID = keccak256("QmSampleMetadata");
-        OwnmaliRegistry(address(registryProxy)).registerSPV(
-            spvIdHash, 
-            SAMPLE_ASSET_NAME, 
-            true, 
-            COUNTRY, 
-            metaCID
-        );
+        // Verify Asset Factory initialization
+        require(address(assetFactory) != address(0), "Asset Factory proxy deployment failed");
+        require(address(assetFactory.registry()) == address(registry), "Asset Factory registry not set correctly");
+        require(assetFactory.assetImpl() == address(assetImpl), "Asset implementation not set correctly");
 
-        // 9. Set SPV address in factory
-        console.log("Setting SPV address in factory...");
-        OwnmaliAssetFactory(address(assetFactoryProxy)).setSPVAddress(spvIdHash, address(spvProxy));
+        console.log("Asset Factory deployed and initialized successfully");
+    }
 
-        // 10. Set up mock compliance for testing
-        console.log("Setting up mock compliance...");
-        identityRegistry.setVerified(admin, true);
-        identityRegistry.setVerified(deployer, true);
-        issuerRegistry.setTrustedIssuer(admin, true);
+    function _setupContractRelationships() internal {
+        console.log("Step 6: Setting up contract relationships...");
+        
+        // Deploy sample SPV through SPV Factory (similar to test setUp)
+        spvFactory.deploySPV(SPV_ID, ASSET_NAME, admin, META_CID);
+        
+        // Get the deployed SPV address
+        bytes32 spvIdHash = keccak256(bytes(SPV_ID));
+        address spvAddress = spvFactory.spvOf(spvIdHash);
+        require(spvAddress != address(0), "SPV deployment failed");
+        
+        // Set SPV address in Asset Factory (similar to test setUp)
+        assetFactory.setSPVAddress(spvIdHash, spvAddress);
+        
+        console.log("Contract relationships set up successfully");
+        console.log("SPV Address:", spvAddress);
+    }
 
-        vm.stopBroadcast();
+    function _runVerificationTests() internal view {
+        console.log("Step 7: Running verification tests...");
+        
+        // Test Registry initialization
+        require(address(registry) != address(0), "Registry not initialized");
+        
+        // Test Asset Factory initialization (similar to testInitialization)
+        require(address(assetFactory.registry()) == address(registry), "Asset Factory registry mismatch");
+        require(assetFactory.assetImpl() == address(assetImpl), "Asset implementation mismatch");
+        require(assetFactory.assetMgrImpl() == address(assetManagerImpl), "Asset Manager implementation mismatch");
+        require(assetFactory.orderMgrImpl() == address(orderManagerImpl), "Order Manager implementation mismatch");
+        require(assetFactory.hasRole(assetFactory.DEFAULT_ADMIN_ROLE(), admin), "Admin role not set");
+        
+        // Test SPV Factory initialization
+        require(address(spvFactory.registry()) == address(registry), "SPV Factory registry mismatch");
+        
+        // Test SPV deployment
+        bytes32 spvIdHash = keccak256(bytes(SPV_ID));
+        address spvAddress = spvFactory.spvOf(spvIdHash);
+        require(spvAddress != address(0), "SPV not deployed");
+        
+        console.log("All verification tests passed");
+    }
 
-        // Log deployment summary
+    function _printDeploymentSummary() internal view {
         console.log("\n=== OWNMALI DEPLOYMENT SUMMARY ===");
-        console.log("Network: XDC Apothem Testnet");
+        console.log("Network: Current Network");
         console.log("Deployer:", deployer);
         console.log("Admin:", admin);
         console.log();
@@ -175,15 +256,14 @@ contract DeployOwnmaliScript is Script {
         console.log("OwnmaliSPV (impl):", address(spvImpl));
         console.log("OwnmaliDAO (impl):", address(daoImpl));
         console.log("OwnmaliFinancialLedger (impl):", address(financialLedgerImpl));
+        console.log("OwnmaliSPVFactory (impl):", address(spvFactoryImpl));
         console.log("OwnmaliAssetFactory (impl):", address(assetFactoryImpl));
         console.log();
         
         console.log("=== PROXY CONTRACTS (MAIN ADDRESSES TO USE) ===");
-        console.log("OwnmaliRegistry (proxy):", address(registryProxy));
-        console.log("OwnmaliAssetFactory (proxy):", address(assetFactoryProxy));
-        console.log("OwnmaliDAO (proxy):", address(daoProxy));
-        console.log("OwnmaliFinancialLedger (proxy):", address(financialLedgerProxy));
-        console.log("OwnmaliSPV (proxy):", address(spvProxy));
+        console.log("OwnmaliRegistry (proxy):", address(registry));
+        console.log("OwnmaliAssetFactory (proxy):", address(assetFactory));
+        console.log("OwnmaliSPVFactory (proxy):", address(spvFactory));
         console.log();
         
         console.log("=== MOCK COMPLIANCE CONTRACTS (TESTNET ONLY) ===");
@@ -193,21 +273,88 @@ contract DeployOwnmaliScript is Script {
         console.log("MockClaimRegistry:", address(claimRegistry));
         console.log();
         
-        console.log("=== CONFIGURATION ===");
-        console.log("Sample SPV ID:", SAMPLE_SPV_ID);
-        console.log("Sample SPV ID Hash:", vm.toString(spvIdHash));
-        console.log("Country:", COUNTRY);
+        console.log("=== SAMPLE CONFIGURATION ===");
+        console.log("SPV ID:", SPV_ID);
+        console.log("Asset Name:", ASSET_NAME);
+        console.log("Asset Symbol:", ASSET_SYMBOL);
+        console.log("Max Supply:", MAX_SUPPLY);
+        console.log("SPV ID Hash:", vm.toString(keccak256(bytes(SPV_ID))));
+        
+        bytes32 spvIdHash = keccak256(bytes(SPV_ID));
+        address spvAddress = spvFactory.spvOf(spvIdHash);
+        console.log("Deployed SPV Address:", spvAddress);
+        console.log();
+        
+        console.log("=== TEST ADDRESSES ===");
+        console.log("Asset Owner:", assetOwner);
+        console.log("Investor:", investor);
         console.log();
         
         console.log("=== NEXT STEPS ===");
-        console.log("1. Use AssetFactory to deploy new assets via prepareDeploy() and executeDeploy()");
-        console.log("2. Verify addresses on block explorer if needed");
-        console.log("3. Set up proper compliance contracts for production use");
-        console.log("4. Configure additional SPVs as needed");
+        console.log("1. Use AssetFactory.prepareDeploy() to prepare asset deployment");
+        console.log("2. Use AssetFactory.executeDeploy() to deploy and initialize assets");
+        console.log("3. Use OrderManager to create and complete orders");
+        console.log("4. Verify all contracts on block explorer");
+        console.log("5. Set up proper compliance contracts for production");
+        console.log();
+        
+        console.log("=== USAGE EXAMPLE ===");
+        console.log("// Prepare asset deployment");
+        console.log("assetFactory.prepareDeploy(");
+        console.log('  "', SPV_ID, '",');
+        console.log('  "', ASSET_NAME, '",');
+        console.log('  "', ASSET_SYMBOL, '",');
+        console.log("  ", uint256(DECIMALS), ",");
+        console.log("  ", MAX_SUPPLY, ",");
+        console.log("  ", vm.toString(ASSET_ID), ",");
+        console.log("  ", vm.toString(META_CID));
+        console.log(");");
+        console.log();
+        console.log("// Execute asset deployment");
+        console.log("assetFactory.executeDeploy(");
+        console.log("  ", address(identityRegistry), ",");
+        console.log("  ", address(compliance), ",");
+        console.log("  ", address(issuerRegistry), ",");
+        console.log("  ", address(claimRegistry), ",");
+        console.log("  ", spvAddress, ",");
+        console.log("  ", assetOwner);
+        console.log(");");
+    }
+
+    // Helper function to demonstrate asset deployment (can be called separately)
+    function deployTestAsset() external {
+        require(address(assetFactory) != address(0), "Asset Factory not deployed");
+        
+        vm.startBroadcast(deployer);
+        
+        // Prepare deployment (similar to test)
+        assetFactory.prepareDeploy(SPV_ID, ASSET_NAME, ASSET_SYMBOL, DECIMALS, MAX_SUPPLY, ASSET_ID, META_CID);
+        
+        // Get SPV address
+        bytes32 spvIdHash = keccak256(bytes(SPV_ID));
+        address spvAddress = spvFactory.spvOf(spvIdHash);
+        
+        // Execute deployment
+        assetFactory.executeDeploy(
+            address(identityRegistry),
+            address(compliance),
+            address(issuerRegistry),
+            address(claimRegistry),
+            spvAddress,
+            assetOwner
+        );
+        
+        // Verify deployment
+        address[] memory assets = assetFactory.getAssetsOfSPV(spvIdHash);
+        require(assets.length == 1, "Asset not deployed");
+        
+        console.log("Test asset deployed at:", assets[0]);
+        
+        vm.stopBroadcast();
     }
 }
 
-// Mock contracts for testing (these would be replaced with real implementations in production)
+// Mock contracts for testing (identical to test contract mocks)
 contract MockIdentityRegistry {
     mapping(address => bool) public verified;
 

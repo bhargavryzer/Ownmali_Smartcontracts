@@ -9,8 +9,6 @@ import {PausableUpgradeable} from "@openzeppelin/contracts-upgradeable/utils/Pau
 import {ReentrancyGuardUpgradeable} from "@openzeppelin/contracts-upgradeable/utils/ReentrancyGuardUpgradeable.sol";
 import {ERC1967Proxy} from "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol";
 
-/* ─────────────── Debug logging ─────────────── */
-import {console} from "forge-std/console.sol";
 
 /* ================================================================
                                INTERFACES
@@ -106,7 +104,7 @@ contract OwnmaliSPVFactory is
 
         _grantRole(DEFAULT_ADMIN_ROLE, _admin);
 
-        console.log("Factory initialized");
+       
     }
 
     /* ============================================================
@@ -119,44 +117,36 @@ contract OwnmaliSPVFactory is
     {
         bytes32 idHash = keccak256(bytes(spvId));
 
-        console.log("=== deploySPV start ===");
-        console.log("spvId  :", spvId);
-        console.log("name   :", name);
-        console.log("admin  :", admin);
-
+ 
         /* 1. Revert guards */
         if (spvOf[idHash] != address(0)) revert AlreadyExists();
         if (bytes(spvId).length == 0 || bytes(spvId).length > MAX_STRING) revert EmptyString();
         if (bytes(name).length == 0 || bytes(name).length > MAX_STRING) revert EmptyString();
 
         /* 2. Ledger proxy */
-        console.log("Deploying Ledger...");
+
         address ledger = _deploy(ledgerImpl, abi.encodeCall(IOwnmaliFinancialLedger.initialize, (admin)));
-        console.log("Ledger deployed at :", ledger);
+    
 
         /* 3. DAO proxy (initialized with spv = 0) */
-        console.log("Deploying DAO...");
         address dao = _deploy(
             daoImpl, abi.encodeCall(IOwnmaliDAO.initialize, (address(0), admin, VOTE_PERIOD, 1, QUORUM, THRESHOLD))
         );
-        console.log("DAO deployed at    :", dao);
 
         /* 4. SPV proxy (already receives real DAO address) */
-        console.log("Deploying SPV...");
         address spv = _deploy(
             spvImpl, abi.encodeCall(IOwnmaliSPV.initialize, (spvId, dao, address(registry), ledger, address(0), admin))
         );
-        console.log("SPV deployed at    :", spv);
         /* 5. DAO setter – final reference */
-        console.log("Calling DAO.setSPV...");
+     
         IOwnmaliDAO(dao).setSPV(spv);
 
         /* 6. SPV wiring */
-        console.log("Calling SPV.updateLedger...");
+
         IOwnmaliSPV(spv).updateLedger(ledger);
 
         /* 7. Global registry */
-        console.log("Registering with registry...");
+     
         registry.registerSPV(idHash, name, true, "KE", metaCID);
 
         /* 8. Persist mappings */
@@ -165,7 +155,7 @@ contract OwnmaliSPVFactory is
         ledgerOf[idHash] = ledger;
 
         emit SPVSuiteDeployed(idHash, spv, dao, ledger, spvId);
-        console.log("=== deploySPV done ===");
+
     }
 
     /* ============================================================
@@ -192,7 +182,7 @@ contract OwnmaliSPVFactory is
                           UUPS UPGRADES
     ============================================================ */
     function _authorizeUpgrade(address newImpl) internal view override {
-        if (msg.sender != _msgSender()) revert("Unauthorized");
+        if (newImpl == address(0)) revert("Unauthorized");
     }
 
     /* ============================================================
